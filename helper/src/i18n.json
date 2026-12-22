@@ -1,0 +1,83 @@
+{
+  "category": {
+    "zh": "MOS 3D",
+    "en": "MOS 3D"
+  },
+  "name": {
+    "zh": "mos_mir",
+    "en": "mos_mir"
+  },
+  "description": {
+    "zh": "程序化 3D 分形网格与地形软件渲染器（Mir 3 复刻）：支持平滑着色、低多边形平直、抗锯齿线框与点阵模式，内置弯曲/扭转变形、图层纹理透视贴图、双面光照、高光与大气雾。",
+    "en": "Procedural 3D fractal mesh and terrain software renderer (Mir 3 replica) with smooth shading, low-poly flat facets, anti-aliased wireframe and point cloud modes, bend/twist deformation, perspective-correct layer texture mapping, dual-sided lighting, specular highlights, and atmospheric fog."
+  },
+  "groups": {
+    "几何": { "zh": "几何", "en": "Geometry" },
+    "分形起伏": { "zh": "分形起伏", "en": "Fractal" },
+    "渲染与材质": { "zh": "渲染与材质", "en": "Rendering & Material" },
+    "光照": { "zh": "光照", "en": "Lighting" },
+    "大气雾": { "zh": "大气雾", "en": "Atmospheric Fog" },
+    "摄像机与输出": { "zh": "摄像机与输出", "en": "Camera & Output" }
+  },
+  "params": {
+    "vertices_x": { "name": { "zh": "X 顶点数", "en": "Vertices X" } },
+    "vertices_y": { "name": { "zh": "Y 顶点数", "en": "Vertices Y" } },
+    "size_x": { "name": { "zh": "宽度", "en": "Size X" } },
+    "size_y": { "name": { "zh": "长度", "en": "Size Y" } },
+    "pos": { "name": { "zh": "位置", "en": "Position" } },
+    "rot_x": { "name": { "zh": "X 旋转", "en": "Rotate X" } },
+    "rot_y": { "name": { "zh": "Y 旋转", "en": "Rotate Y" } },
+    "rot_z": { "name": { "zh": "Z 旋转", "en": "Rotate Z" } },
+    "bend": { "name": { "zh": "弯曲度", "en": "Bend" } },
+    "twist": { "name": { "zh": "扭转度", "en": "Twist" } },
+
+    "fractal_amplitude": { "name": { "zh": "分形振幅", "en": "Amplitude" } },
+    "fractal_frequency": { "name": { "zh": "分形频率", "en": "Frequency" } },
+    "fractal_octaves": { "name": { "zh": "分形倍频程", "en": "Octaves" } },
+    "ridge_mode": {
+      "name": { "zh": "地形模式", "en": "Ridge Mode" },
+      "options": {
+        "zh": ["平滑 FBM", "山脊脉络", "波浪起伏"],
+        "en": ["Smooth FBM", "Ridged Mountains", "Waves"]
+      }
+    },
+    "evolution_speed": { "name": { "zh": "演变速度", "en": "Evolution Speed" } },
+    "evolution_offset": { "name": { "zh": "演变偏移", "en": "Evolution Offset" } },
+    "scroll_x": { "name": { "zh": "X 滚动", "en": "Scroll X" } },
+    "scroll_y": { "name": { "zh": "Y 滚动", "en": "Scroll Y" } },
+    "seed": { "name": { "zh": "随机种子", "en": "Seed" } },
+
+    "draw_mode": {
+      "name": { "zh": "绘制模式", "en": "Draw Mode" },
+      "options": {
+        "zh": ["平滑着色", "低多边形平直", "线框", "点阵"],
+        "en": ["Smooth Shaded", "Low-Poly Flat", "Wireframe", "Point Cloud"]
+      }
+    },
+    "wireframe_thickness": { "name": { "zh": "线框/点大小 px", "en": "Wireframe / Point Size px" } },
+    "front_color": { "name": { "zh": "正面颜色", "en": "Front Color" } },
+    "back_color": { "name": { "zh": "背面颜色", "en": "Back Color" } },
+    "use_layer_texture": { "name": { "zh": "使用图层纹理", "en": "Use Layer Texture" } },
+
+    "light_angle": { "name": { "zh": "光照方位角", "en": "Light Angle" } },
+    "light_elevation": { "name": { "zh": "光照仰角", "en": "Light Elevation" } },
+    "specular": { "name": { "zh": "高光强度 %", "en": "Specular %" } },
+    "roughness": { "name": { "zh": "粗糙度", "en": "Roughness" } },
+    "ambient": { "name": { "zh": "环境光 %", "en": "Ambient %" } },
+
+    "fog_enable": { "name": { "zh": "启用雾效", "en": "Enable Fog" } },
+    "fog_near": { "name": { "zh": "雾起始距离", "en": "Fog Near" } },
+    "fog_far": { "name": { "zh": "雾结束距离", "en": "Fog Far" } },
+    "fog_color": { "name": { "zh": "雾颜色", "en": "Fog Color" } },
+
+    "camera_fov": { "name": { "zh": "摄像机视场角", "en": "Camera FOV" } },
+    "blend_mode": {
+      "name": { "zh": "混合模式", "en": "Blend Mode" },
+      "options": {
+        "zh": ["叠加到原图层", "仅显示网格", "相加 (Add)"],
+        "en": ["Over Original", "Replace", "Add"]
+      }
+    },
+    "mix": { "name": { "zh": "总体混合 %", "en": "Mix %" } }
+  }
+}
