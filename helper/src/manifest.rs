@@ -80,7 +80,8 @@ pub fn manifest() -> serde_json::Value {
             {"id": "vertices_y", "name": "Y 顶点数", "group": "几何", "type": "slider", "default": 48, "min": 8, "max": 160, "integer": true},
             {"id": "size_x", "name": "宽度", "group": "几何", "type": "slider", "default": 1500, "min": 10, "max": 8000, "sliderMin": 100, "sliderMax": 3000, "decimals": 1},
             {"id": "size_y", "name": "长度", "group": "几何", "type": "slider", "default": 1050, "min": 10, "max": 8000, "sliderMin": 100, "sliderMax": 3000, "decimals": 1},
-            {"id": "pos", "name": "位置", "group": "几何", "type": "point3", "default": [0.5, 0.58, 0.0]},
+            {"id": "pos", "name": "位置", "group": "几何", "type": "point", "default": [0.5, 0.58]},
+            {"id": "pos_z", "name": "位置 Z 深度", "group": "几何", "type": "slider", "default": 0.0, "min": -2000.0, "max": 2000.0, "sliderMin": -500.0, "sliderMax": 500.0, "decimals": 1},
             {"id": "rot_x", "name": "X 旋转", "group": "几何", "type": "angle", "default": -65},
             {"id": "rot_y", "name": "Y 旋转", "group": "几何", "type": "angle", "default": 0},
             {"id": "rot_z", "name": "Z 旋转", "group": "几何", "type": "angle", "default": 0},
@@ -169,20 +170,8 @@ pub fn parse_params(
     let def_px = (origin[0] + lw * sc * 0.5) as f32;
     let def_py = (origin[1] + lh * sc * 0.58) as f32;
 
-    let raw_px = get_f32(flat, I_POS_X, def_px);
-    let raw_py = get_f32(flat, I_POS_Y, def_py);
-    // Compatibility guard: EffectCraft's current vec3/point3 flattener sends default
-    // normalized fractions (e.g. [0.5, 0.58]) verbatim instead of multiplying into
-    // buffer pixels as documented in docs_plugins.md. Support both normalized [-2, 2]
-    // and buffer-pixel coordinates transparently.
-    let (pos_x, pos_y) = if raw_px.abs() <= 2.0 && raw_py.abs() <= 2.0 {
-        (
-            origin[0] as f32 + raw_px * (lw * sc) as f32,
-            origin[1] as f32 + raw_py * (lh * sc) as f32,
-        )
-    } else {
-        (raw_px, raw_py)
-    };
+    let pos_x = get_f32(flat, I_POS_X, def_px);
+    let pos_y = get_f32(flat, I_POS_Y, def_py);
 
     Params {
         vertices_x: get_i32(flat, I_VERTICES_X, 48).clamp(8, 160) as usize,
@@ -298,18 +287,14 @@ mod tests {
     }
 
     #[test]
-    fn point3_supports_normalized_and_buffer_pixels() {
+    fn point_and_pos_z_use_buffer_pixels() {
         let mut flat = vec![0.0f64; FLAT_LEN];
-        flat[I_POS_X] = 0.5;
-        flat[I_POS_Y] = 0.58;
-        let p_norm = parse_params(&flat, &[], [0.0, 0.0], [640.0, 360.0], 1.0);
-        assert!((p_norm.pos[0] - 320.0).abs() < 1e-4);
-        assert!((p_norm.pos[1] - 208.8).abs() < 1e-4);
-
-        flat[I_POS_X] = 320.0;
-        flat[I_POS_Y] = 208.8;
-        let p_px = parse_params(&flat, &[], [0.0, 0.0], [640.0, 360.0], 1.0);
-        assert!((p_px.pos[0] - 320.0).abs() < 1e-4);
-        assert!((p_px.pos[1] - 208.8).abs() < 1e-4);
+        flat[I_POS_X] = 960.0;
+        flat[I_POS_Y] = 626.4;
+        flat[I_POS_Z] = -120.0;
+        let p_px = parse_params(&flat, &[], [0.0, 0.0], [1920.0, 1080.0], 1.0);
+        assert!((p_px.pos[0] - 960.0).abs() < 1e-4);
+        assert!((p_px.pos[1] - 626.4).abs() < 1e-3);
+        assert!((p_px.pos[2] - (-120.0)).abs() < 1e-4);
     }
 }

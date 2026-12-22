@@ -297,7 +297,7 @@ def test_manifests(exe, frames_path):
         assert "group" in zh_p[pid] and "group" in en_p[pid]
         assert zh_p[pid]["group"] != "" and en_p[pid]["group"] != ""
 
-    print(f"[OK] zh/en manifest valid: {len(zh_p)} params, 47 flat slots, point3 valid, padding=false")
+    print(f"[OK] zh/en manifest valid: {len(zh_p)} params, 47 flat slots, point + pos_z valid, padding=false")
 
 
 def render_call(h, fh, w, h_px, input_buf, params, t=0.0, scale=1.0, origin=(0.0, 0.0), layer_size=None):

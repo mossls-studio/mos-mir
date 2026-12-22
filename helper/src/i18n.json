@@ -25,6 +25,7 @@
     "size_x": { "name": { "zh": "宽度", "en": "Size X" } },
     "size_y": { "name": { "zh": "长度", "en": "Size Y" } },
     "pos": { "name": { "zh": "位置", "en": "Position" } },
+    "pos_z": { "name": { "zh": "位置 Z 深度", "en": "Position Z" } },
     "rot_x": { "name": { "zh": "X 旋转", "en": "Rotate X" } },
     "rot_y": { "name": { "zh": "Y 旋转", "en": "Rotate Y" } },
     "rot_z": { "name": { "zh": "Z 旋转", "en": "Rotate Z" } },
